@@ -18,7 +18,7 @@ from modules import validator
 
 def event_exists(db, event_id):
     """活動編號已經存在時回傳 True。"""
-    return event_id in db["events"].values()
+    return event_id in db["events"].keys()
 
 
 def create_event(db, event_id, name, date, category, capacity, fee):
