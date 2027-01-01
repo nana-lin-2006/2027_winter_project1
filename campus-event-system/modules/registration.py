@@ -26,8 +26,6 @@ def is_registered(db, event_id, participant_id):
                 and record["participant_id"] == participant_id
                 and record["status"] == "registered"):
             return True
-        else:
-            return False
     return False
 
 
