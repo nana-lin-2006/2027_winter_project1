@@ -1,8 +1,8 @@
 from data.sample_data import new_db
-from modules import event_manager
+from modules import event_manager, registration, participant
 import copy
 from data.sample_data import load_sample_data
-from modules import registration
+
 
 #QA001
 def test_create_duplicate_event():
@@ -42,4 +42,33 @@ def test_duplicate_registration():
     assert result is False
 
     # 確認原本的資料完全沒有改變
+    assert db == before
+
+    #QA003
+
+def test_event_capacity():
+    db = new_db()
+
+    # 建立只有一個名額的活動
+    event_manager.create_event(
+        db, "E001", "Python 工作坊", "2027-01-20", "工作坊", 1, 300
+    )
+
+    # 建立兩位參與者
+    participant.create_participant(db, "P001", "王小明", True)
+    participant.create_participant(db, "P002", "李小華", True)
+
+    # 第一位報名成功
+    assert registration.register(db, "E001", "P001") is True
+
+    # 確認剩餘名額減少至 0
+    assert db["events"]["E001"]["remaining"] == 0
+
+    # 備份滿員時的資料
+    before = copy.deepcopy(db)
+
+    # 第二位因為滿員，應報名失敗
+    assert registration.register(db, "E001", "P002") is False
+
+    # 確認報名失敗後資料沒有改變
     assert db == before

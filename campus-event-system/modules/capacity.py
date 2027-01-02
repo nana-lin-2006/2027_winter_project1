@@ -13,7 +13,7 @@ def get_remaining(event):
 
 def has_space(event):
     """還有剩餘名額可以報名時回傳 True。"""
-    return event["remaining"] >= 0
+    return event["remaining"] > 0
 
 
 def update_remaining(event, change):
@@ -24,7 +24,7 @@ def update_remaining(event, change):
     - 有人取消：change = +1（剩餘名額多 1）
     更新後如果小於 0 或大於 capacity，就不修改並回傳 False。
     """
-    new_remaining = event["remaining"] - change
+    new_remaining = event["remaining"] + change
     if new_remaining < 0 or new_remaining > event["capacity"]:
         return False
     event["remaining"] = new_remaining
