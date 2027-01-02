@@ -1,5 +1,5 @@
 from data.sample_data import new_db
-from modules import event_manager, registration, participant
+from modules import event_manager, registration, participant, pricing
 import copy
 from data.sample_data import load_sample_data
 
@@ -72,3 +72,27 @@ def test_event_capacity():
 
     # 確認報名失敗後資料沒有改變
     assert db == before
+
+#QA004
+
+def test_pricing_discount():
+    student = {"is_student": True}
+    non_student = {"is_student": False}
+
+    # 1. 非學生，超過 500 元
+    assert pricing.calculate_fee({"fee": 600}, non_student) == 550
+
+    # 2. 非學生，未滿 500 元
+    assert pricing.calculate_fee({"fee": 300}, non_student) == 300
+
+    # 3. 非學生，剛好 500 元
+    assert pricing.calculate_fee({"fee": 500}, non_student) == 450
+
+    # 4. 學生，超過 500 元
+    assert pricing.calculate_fee({"fee": 600}, student) == 430
+
+    # 5. 學生，未滿 500 元
+    assert pricing.calculate_fee({"fee": 300}, student) == 240
+
+    # 6. 學生，剛好 500 元
+    assert pricing.calculate_fee({"fee": 500}, student) == 350

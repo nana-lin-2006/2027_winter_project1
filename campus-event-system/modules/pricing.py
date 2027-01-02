@@ -18,7 +18,7 @@ DISCOUNT_AMOUNT = 50
 
 def is_eligible_for_discount(fee):
     """原價是否達到滿額折扣的門檻。"""
-    return fee > DISCOUNT_THRESHOLD
+    return fee >= DISCOUNT_THRESHOLD
 
 
 def calculate_fee(event, participant):
@@ -27,5 +27,5 @@ def calculate_fee(event, participant):
     if participant["is_student"]:
         price = price * STUDENT_RATE
     if is_eligible_for_discount(event["fee"]):
-        price = event["fee"] - DISCOUNT_AMOUNT
+        price -= DISCOUNT_AMOUNT
     return max(round(price), 0)
